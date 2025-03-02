@@ -26,21 +26,22 @@ def load_auth_code():
     
     if not auth_code:
         logging.error("缺少必要的环境变量: SENDER_AUTH_CODE")
-        logging.info("请在GitHub Secrets中设置邮箱授权码")
-        return None
+        raise EnvironmentError("未找到SENDER_AUTH_CODE环境变量，请在GitHub Secrets中设置邮箱授权码")
     
     return auth_code
 
 def get_email_config():
     """获取包含授权码的邮件配置"""
-    from config import EMAIL_CONFIG
-    
-    auth_code = load_auth_code()
-    if not auth_code:
-        return None
-    
-    # 复制配置并添加授权码
-    complete_config = EMAIL_CONFIG.copy()
-    complete_config["sender_auth_code"] = auth_code
-    
-    return complete_config
+    try:
+        from config import EMAIL_CONFIG
+        
+        auth_code = load_auth_code()
+        
+        # 复制配置并添加授权码
+        complete_config = EMAIL_CONFIG.copy()
+        complete_config["sender_auth_code"] = auth_code
+        
+        return complete_config
+    except Exception as e:
+        logging.error(f"获取邮件配置失败: {e}")
+        raise
