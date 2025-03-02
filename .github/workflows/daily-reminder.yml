@@ -27,4 +27,4 @@ jobs:
     - name: 运行读书提醒
       env:
         SENDER_AUTH_CODE: ${{ secrets.SENDER_AUTH_CODE }}
-      run: python email_sender.py  # 更改为英文文件名
+      run: python email_sender.py
