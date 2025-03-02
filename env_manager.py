@@ -20,15 +20,27 @@ def load_env_vars():
     
     return True
 
-def get_email_config():
-    """获取邮件配置"""
-    if not load_env_vars():
+def load_auth_code():
+    """加载邮箱授权码环境变量"""
+    auth_code = os.getenv('SENDER_AUTH_CODE')
+    
+    if not auth_code:
+        logging.error("缺少必要的环境变量: SENDER_AUTH_CODE")
+        logging.info("请在GitHub Secrets中设置邮箱授权码")
         return None
-        
-    return {
-        "smtp_server": os.getenv("SMTP_SERVER"),
-        "smtp_port": int(os.getenv("SMTP_PORT")),
-        "sender_email": os.getenv("SENDER_EMAIL"),
-        "sender_auth_code": os.getenv("SENDER_AUTH_CODE"),
-        "receiver_email": os.getenv("RECEIVER_EMAIL")
-    }
+    
+    return auth_code
+
+def get_email_config():
+    """获取包含授权码的邮件配置"""
+    from config import EMAIL_CONFIG
+    
+    auth_code = load_auth_code()
+    if not auth_code:
+        return None
+    
+    # 复制配置并添加授权码
+    complete_config = EMAIL_CONFIG.copy()
+    complete_config["sender_auth_code"] = auth_code
+    
+    return complete_config
