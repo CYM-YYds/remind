@@ -5,9 +5,16 @@ from datetime import datetime, timedelta
 import os
 import sys
 try:
-    from config import READING_CONFIG, EMAIL_CONFIG
+    from config import READING_CONFIG
+    from env_manager import get_email_config
+    
+    # 获取邮件配置
+    EMAIL_CONFIG = get_email_config()
+    if EMAIL_CONFIG is None:
+        print("邮件配置加载失败，请检查环境变量")
+        sys.exit(1)
 except ImportError:
-    print("配置文件不存在，请先创建config.py文件")
+    print("配置文件不存在，请先创建config.py文件和设置环境变量")
     sys.exit(1)
 
 # 配置日志
