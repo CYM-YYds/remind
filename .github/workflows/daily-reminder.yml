@@ -2,8 +2,8 @@ name: Daily Reading Reminder
 
 on:
   schedule:
-    # 每天北京时间早上9点运行 (UTC+8)
-    - cron: '0 1 * * *'
+    # 每天北京时间晚上10点运行 (UTC+8)
+    - cron: '0 14 * * *'
   workflow_dispatch:  # 允许手动触发
 
 jobs:
