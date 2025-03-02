@@ -1,6 +1,6 @@
 # 读书计划配置
 READING_CONFIG = {
-    "start_date": "2023-01-01",  # 开始日期
+    "start_date": "2023-03-02",  # 开始日期
     "end_date": "2023-12-31",    # 结束日期
     "start_page": 917,           # 起始页码
     "end_page": 1850             # 结束页码
